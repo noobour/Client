@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cyk7jcwxrgjm6" path="res://scripts/SceneManager.cs" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://b0721m86xe8nx" path="res://scripts/ui/SettingsMenu.cs" id="2_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://c0bj5wxr28uup" path="res://scenes/map_browser.tscn" id="2_ya4ey"]
 [ext_resource type="Theme" uid="uid://dhuhu3mmaew1a" path="res://themes/theme.tres" id="3_tipki"]
 [ext_resource type="FontFile" uid="uid://bopde8iqsld1o" path="res://fonts/Ubuntu/Ubuntu-Regular.ttf" id="4_85g3d"]
 [ext_resource type="FontFile" uid="uid://4bnnn01f4dqr" path="res://fonts/Ubuntu/Ubuntu-Medium.ttf" id="5_choun"]
@@ -334,16 +335,13 @@ size = Vector2i(1280, 720)
 render_target_update_mode = 4
 
 [node name="Settings" type="ColorRect" parent="." unique_id=1393582030 node_paths=PackedStringArray("ImportNightlyDialog", "UserFolderDialog")]
-auto_translate_mode = 1
-z_index = 1
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-tooltip_auto_translate_mode = 1
-mouse_filter = 2
-color = Color(0, 0, 0, 0.501961)
+color = Color(0, 0, 0, 0.5019608)
 script = ExtResource("2_o6xl0")
 ImportNightlyDialog = NodePath("ImportNightlyDialog")
 UserFolderDialog = NodePath("UserFolderDialog")
@@ -1175,6 +1173,10 @@ transform = Transform3D(300, 0, 0, 0, 300, 0, 0, 0, 300, 0, 0, -140)
 transparency = 0.25
 mesh = SubResource("QuadMesh_ro3en")
 skeleton = NodePath("")
+
+[node name="Map Browser" parent="." unique_id=1634674963 instance=ExtResource("2_ya4ey")]
+visible = false
+z_index = 1
 
 [node name="Volume" type="Panel" parent="." unique_id=1219254705]
 modulate = Color(1, 1, 1, 0)

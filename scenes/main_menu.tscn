@@ -31,6 +31,8 @@
 [ext_resource type="Texture2D" uid="uid://d3buklvnhgqcy" path="res://textures/ui/discord_hovered.png" id="22_01xyg"]
 [ext_resource type="Texture2D" uid="uid://1fj6g1xt5b0" path="res://user/skins/default/ui/buttons/open_folder.png" id="22_ew011"]
 [ext_resource type="Script" uid="uid://bdxxohkj7wy22" path="res://scripts/ui/menu/play/MapInfo.cs" id="22_qw82i"]
+[ext_resource type="Texture2D" uid="uid://j252oaw5ady1" path="res://user/skins/legacy/ui/buttons/import.png" id="22_s4ogs"]
+[ext_resource type="Script" uid="uid://dbar0cu3s0sbd" path="res://scripts/ui/menu/play/MapBrowserButton.cs" id="23_f5cck"]
 [ext_resource type="Texture2D" uid="uid://bvjkhxgqjmg7y" path="res://user/skins/default/ui/buttons/import.png" id="24_tcyl8"]
 [ext_resource type="Script" uid="uid://c31515lg0ihgs" path="res://scripts/ui/menu/UserFolderButton.cs" id="27_eku7s"]
 [ext_resource type="Shader" uid="uid://cxckrd6xtplnx" path="res://scripts/shaders/jukebox_progress.gdshader" id="27_engjn"]
@@ -59,6 +61,7 @@
 [ext_resource type="Texture2D" uid="uid://8du82a5dxjdk" path="res://user/skins/default/ui/jukebox_play.png" id="48_q1l3m"]
 [ext_resource type="Texture2D" uid="uid://cya1kdxwisvmc" path="res://textures/ui/feedback_hovered.png" id="48_s4ogs"]
 [ext_resource type="Texture2D" uid="uid://bpsvcunhigs6c" path="res://user/skins/default/ui/jukebox_skip.png" id="49_7u5pb"]
+[ext_resource type="Script" uid="uid://crvc85t37oayi" path="res://scripts/ui/menu/play/ContextMenu.cs" id="57_sgh51"]
 
 [sub_resource type="SystemFont" id="SystemFont_lsskb"]
 font_names = PackedStringArray("Ubuntu")
@@ -438,7 +441,7 @@ layout_mode = 2
 
 [node name="Header" type="Label" parent="Menus/Home/News/VBoxContainer" unique_id=1350479761]
 layout_mode = 2
-text = "0.1.2 (early-26apr30)"
+text = "Score Overhaul PTB"
 label_settings = SubResource("LabelSettings_0uejd")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -452,12 +455,11 @@ theme_override_constants/paragraph_separation = 6
 theme_override_fonts/normal_font = ExtResource("7_6h3lr")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_k5xsf")
 bbcode_enabled = true
-text = "[font_size=28][b]FEATURES[/b][font_size=18]
-+ Galaxy space[br]+ Tunnel space[br]+ Cursor Rotation setting[br]+ Cursor Opacity setting[br]+ Space to Pause setting[br]+ Local Offset setting[br]+ More volume settings[br]+ Super Simple HUD setting[br]+ Hold R to exit map keybind[br]+ F1 to open wiki keybind[br]+ Ctrl + M to mute keybind[br]+ Miss sounds[br]+ Menu music (currently empty, replace menu.mp3 to your skin folder)[br]* Changed Fade Out setting to a slider & updated its behaviour to work more like Fade In[br]* Added support for nightly colorset format
-[font_size=28][b]FIXES[/b][font_size=18]
-* Fixed comma decimal separator number formatting[br]* Fixed Start From slider with comma decimal separator[br]* Fixed map info covers resizing after import[br]* Fixed map list not updating on map deletion[br]* Safer cover & skin texture loading[br]* Safer note color parsing[br]* Fixed maps failing to import on systems with <4 threads[br]* Dynamic song resyncing during gameplay[br]* Fixed song progress bar incremental update delay[br]* Fixed double Esc to open game menu after opening settings[br]* Fixed flickering notes in replays[br]* Fixed clicking outside the update popup causing a softlock[br]* Fixed displayed selected profile inaccurate[br]* Fixed number range settings imprecision[br]* Fixed song search bar not focusing on key press after using slider
-[font_size=28][b]MISC[/b][font_size=18]
-* Cap framerate at 30 when unfocused[br]* Allow windowed mode to be resized"
+text = "[font_size=28][b]CHANGES[/b][font_size=18]
+- Normalized Scoring (Perfect FC = 1 million score)[br]- Judgement Overhaul (4 judgements total, previously 2)[br]- Mult. cap 8 > 6[br]- On note miss, lose Mult. / 2 rounded down[br]
+[font_size=28][b]NOTICE[/b][font_size=24]
+!! This branch will wipe your old scores set before this version !![font_size=18] [br]- You may encounter bugs, report them via #bug-reports
+- We would like to hear your feedback in our #ptb-feedback channel"
 shortcut_keys_enabled = false
 
 [node name="Panel" type="Panel" parent="Menus/Home/News/VBoxContainer/RichTextLabel" unique_id=1035549202]
@@ -771,6 +773,18 @@ offset_bottom = -17.976002
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
+
+[node name="MapBrowser" type="Button" parent="Menus/Play/SubTopBar/HBoxContainer" unique_id=1148273307]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+tooltip_text = "Map browser, can be opened up at anytime using CTRL + B"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("6_engjn")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Map Browser"
+icon = ExtResource("22_s4ogs")
+script = ExtResource("23_f5cck")
 
 [node name="Settings" type="Button" parent="Menus/Play/SubTopBar/HBoxContainer" unique_id=384311335]
 custom_minimum_size = Vector2(0, 36)
@@ -2183,11 +2197,13 @@ grow_vertical = 0
 mouse_filter = 2
 alignment = 2
 
-[node name="ContextMenu" type="Panel" parent="." unique_id=836062335]
+[node name="ContextMenu" type="Panel" parent="." unique_id=836062335 node_paths=PackedStringArray("videoDialog")]
 visible = false
 offset_right = 150.0
 offset_bottom = 120.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_t0m3h")
+script = ExtResource("57_sgh51")
+videoDialog = NodePath("../VideoDialog")
 
 [node name="Background" type="Panel" parent="ContextMenu" unique_id=1072032974]
 layout_mode = 1
@@ -2208,45 +2224,16 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
 
-[node name="Favorite" type="Button" parent="ContextMenu/Container" unique_id=1524374689]
+[node name="TemplateButton" type="Button" parent="ContextMenu/Container" unique_id=704183841]
+visible = false
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 size_flags_vertical = 3
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme = ExtResource("6_engjn")
-theme_override_colors/font_color = Color(1, 1, 0.501961, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 0.768627, 1)
 theme_override_fonts/font = ExtResource("19_c6nra")
-text = "Favorite"
-flat = true
-alignment = 0
-
-[node name="Delete" type="Button" parent="ContextMenu/Container" unique_id=559400908]
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
-size_flags_vertical = 3
-focus_mode = 0
-mouse_default_cursor_shape = 2
-theme = ExtResource("6_engjn")
-theme_override_colors/font_color = Color(1, 0.501961, 0.501961, 1)
-theme_override_colors/font_hover_color = Color(1, 0.768627, 0.768627, 1)
-theme_override_fonts/font = ExtResource("19_c6nra")
-text = "Delete"
-flat = true
-alignment = 0
-
-[node name="Video" type="Button" parent="ContextMenu/Container" unique_id=16155190]
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
-size_flags_vertical = 3
-focus_mode = 0
-mouse_default_cursor_shape = 2
-theme = ExtResource("6_engjn")
-theme_override_colors/font_color = Color(0.501961, 0.501961, 1, 1)
-theme_override_colors/font_hover_color = Color(0.768627, 0.768627, 1, 1)
-theme_override_fonts/font = ExtResource("19_c6nra")
-text = "Add Video"
+text = "Button"
 flat = true
 alignment = 0
 
