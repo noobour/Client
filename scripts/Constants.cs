@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using Godot;
 
@@ -46,6 +47,13 @@ public partial class Constants : Node
         new(0x0094fcff),
     ];
 
+    public static readonly string[] SUPPORTED_LANGUAGES = ["en_US", "it_IT"]; // first is default
+
+    public static readonly Dictionary<string, string> ALIAS_TO_LANGCODE = new()
+    {
+        { "English (United States)", "en_US" },
+        { "Italian (Italy)", "it_IT" },
+    };
     public static readonly Color UNRANKED_COLOR = new(0xc7c7c7ff);
     public static readonly Color RANKED_COLOR = new(0x00f23cff);
 
