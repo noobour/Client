@@ -327,7 +327,7 @@ public partial class MapInfoContainer : Panel, ISkinnable
         {
             if (changed)
             {
-                applyStartFrom();
+                applyStartFrom((Math.Round(startFromSlider.Value * Map.Length) / 1000).ToString("F2", CultureInfo.InvariantCulture), true);
             }
         };
 
