@@ -851,6 +851,8 @@ public partial class Runner : Node3D
         PanelRight.Translate(new Vector3((float)panelOffset, 0, 0));
         gridMesh.Size = gridOriginalSize;
         gridGuidesMesh.Size = gridOriginalSize;
+    }
+
     private void judgementCheck(float factor)
     {
         switch (factor) // judgements
