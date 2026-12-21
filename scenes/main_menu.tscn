@@ -726,6 +726,26 @@ mouse_filter = 2
 texture = ExtResource("19_f5cck")
 expand_mode = 1
 
+[node name="NoMapWarning" type="RichTextLabel" parent="Menus/Play/MapList" unique_id=1522117962]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "It appears you have no maps!
+
+You may drag individual map files into the game window to import them automatically.
+
+You may use the IMPORT button to open your file explorer to pick out a map(s) to import.
+
+[font_size=16][color=ffffff44] The only supported map files are .PHXM, .SSPM, and .RHM"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="MapInfo" type="AspectRatioContainer" parent="Menus/Play" unique_id=140630444]
 auto_translate_mode = 2
 layout_mode = 1

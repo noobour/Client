@@ -74,6 +74,8 @@ public partial class MapList : Panel, ISkinnable
     /// </summary>
     public List<Map> Maps = [];
 
+    private RichTextLabel noMapWarning;
+
     private TextureRect mask;
     private TextureRect selectionCursor;
     private Panel scrollBar;
@@ -106,6 +108,8 @@ public partial class MapList : Panel, ISkinnable
     public override void _Ready()
     {
         Instance = this;
+
+        noMapWarning = GetNode<RichTextLabel>("NoMapWarning");
 
         mask = GetNode<TextureRect>("Mask");
         selectionCursor = GetNode<TextureRect>("SelectionCursor");
@@ -165,6 +169,7 @@ public partial class MapList : Panel, ISkinnable
 
         UpdateLayout(Layout);
         UpdateSkin();
+        Warning();
     }
 
     public override void _Process(double delta)
@@ -524,6 +529,7 @@ public partial class MapList : Panel, ISkinnable
         }
 
         Sort();
+        Warning();
         clear();
     }
 
@@ -641,5 +647,10 @@ public partial class MapList : Panel, ISkinnable
         Maps = [.. Maps.Shuffle()];
 
         clear();
+    }
+
+    private void Warning()
+    {
+        noMapWarning.Visible = MapManager.Maps.Count == 0 ? true : false;
     }
 }
